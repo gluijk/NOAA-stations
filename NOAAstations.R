@@ -173,12 +173,12 @@ dev.off()
 stations=read.csv2("ghcnd-inventory.csv", dec='.')
 
 # Quick count of station types
-NSTATIONS=length(unique(stations$ElementType))
-print(paste0("There are ", NSTATIONS, " station types"))
+NSTATIONTYPES=length(unique(stations$ElementType))
+print(paste0("There are ", NSTATIONTYPES, " station types"))
 sort(table(stations$ElementType), decreasing = TRUE)
 
 
-# Types of stations (NSTATIONS=144 distinct codes)
+# Types of stations (NSTATIONTYPES=144 distinct codes)
 
 # 1. Temperature
 Temperature <- c(
@@ -260,12 +260,12 @@ groups <- list(
     Soil_Temperature  = Soil_Temperature
 )
 
-# Verification all NSTATIONS=144 codes are taken into account without duplicates -> OK
+# Verification all NSTATIONTYPES=144 codes are taken into account without duplicates -> OK
 all_codes <- unlist(groups)
 
 stopifnot(
-    length(all_codes) == NSTATIONS,
-    length(unique(all_codes)) == NSTATIONS,
+    length(all_codes) == NSTATIONTYPES,
+    length(unique(all_codes)) == NSTATIONTYPES,
     setequal(all_codes, unique(stations$ElementType))
 )
 
