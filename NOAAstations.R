@@ -109,7 +109,7 @@ s_radius=1000  # 1000km geodesic radius spherical caps
 lats <- seq(-70, 70, length.out = 7)
 lons <- seq(-150, 150, length.out = 5)
 
-CairoPNG("spherical_caps_families512.png", width=WIDTH, height=HEIGHT)
+CairoPNG("spherical_caps_families.png", width=WIDTH, height=HEIGHT)
     plot(
         NA, xlim = c(-180, 180), ylim = c(-90, 90), asp = 1.2,
         main = paste0("Spherical caps families (", s_radius, "km geodesic radius)"),
@@ -287,7 +287,7 @@ for (name in names(groups)) {
     substations <- unique(substations[c("longitude", "latitude")])  # deduplicate stations with the same location
     
     # Output filename
-    filename <- paste0("map_stations512_", name, ".png")
+    filename <- paste0("map_stations_", name, ".png")
     
     # Plot
     CairoPNG(filename, width=WIDTH, height=HEIGHT)
@@ -433,7 +433,7 @@ for (name in names(groups)) {
     substations <- unique(substations[c("longitude", "latitude")])  # deduplicate stations with the same location
     
     # Output filename
-    filename <- paste0("heatmap512_", name, ".png")
+    filename <- paste0("heatmap_", name, ".png")
     
     # Stations density (number of stations actually)
     density <- densidad_estaciones_esfera(substations, n_lon = 360*RESOLGRID, n_lat = 180*RESOLGRID, s = s_radius,
