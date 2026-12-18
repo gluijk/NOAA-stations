@@ -1,11 +1,16 @@
 # NOAA measurement stations density around the world through spherical caps
 # www.overfitting.net
-# https://www.overfitting.net/
+# https://www.overfitting.net/2026/12/visualizando-densidades-superficiales.html
 
 library(ggmap)
 library(Rcpp)
 library(RcppArmadillo)
 library(Cairo)  # high quality antialiasing
+
+
+# Plots resolution
+WIDTH=1920
+HEIGHT=1200
 
 
 #################################
@@ -104,7 +109,7 @@ s_radius=1000  # 1000km geodesic radius spherical caps
 lats <- seq(-70, 70, length.out = 7)
 lons <- seq(-150, 150, length.out = 5)
 
-CairoPNG("spherical_caps_families.png", width=1920, height=1200)
+CairoPNG("spherical_caps_families512.png", width=WIDTH, height=HEIGHT)
     plot(
         NA, xlim = c(-180, 180), ylim = c(-90, 90), asp = 1.2,
         main = paste0("Spherical caps families (", s_radius, "km geodesic radius)"),
@@ -282,10 +287,10 @@ for (name in names(groups)) {
     substations <- unique(substations[c("longitude", "latitude")])  # deduplicate stations with the same location
     
     # Output filename
-    filename <- paste0("map_stations_", name, ".png")
+    filename <- paste0("map_stations512_", name, ".png")
     
     # Plot
-    CairoPNG(filename, width=1920, height=1200)
+    CairoPNG(filename, width=WIDTH, height=HEIGHT)
         plot(
             NA, xlim = c(-180, 180), ylim = c(-90, 90), asp = 1.2,
             main = paste0("Distribution of '", name, "' stations (", nrow(substations), " stations)"),
@@ -420,7 +425,6 @@ densidad_estaciones_esfera <- function(stations,
 
 s_radius=200  # 200km geodesic radius spherical caps
 RESOLGRID=1  # grid resolution
-RESOLOUT=1  # output resolution
 
 # Version withou
 for (name in names(groups)) {
@@ -429,7 +433,7 @@ for (name in names(groups)) {
     substations <- unique(substations[c("longitude", "latitude")])  # deduplicate stations with the same location
     
     # Output filename
-    filename <- paste0("heatmap_", name, ".png")
+    filename <- paste0("heatmap512_", name, ".png")
     
     # Stations density (number of stations actually)
     density <- densidad_estaciones_esfera(substations, n_lon = 360*RESOLGRID, n_lat = 180*RESOLGRID, s = s_radius,
@@ -452,7 +456,7 @@ for (name in names(groups)) {
     if (!all(is.finite(z_rng))) z_rng <- c(0, 1)
     if (z_rng[1] == z_rng[2]) z_rng <- z_rng[1] + c(0, 1)
     
-    CairoPNG(filename, width=1920*RESOLOUT, height=1200*RESOLOUT)
+    CairoPNG(filename, width=WIDTH, height=HEIGHT)
         plot(
             NA, xlim = c(-180, 180), ylim = c(-90, 90), asp = 1.2,
             main = paste0("Number of '", name, "' stations per ", s_radius, "km geodesic radius cap"),
